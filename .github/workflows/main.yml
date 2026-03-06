@@ -2,7 +2,7 @@ name: React CI-CD pipeline
 on:
     push:
         branches:
-            -main
+            - main
 jobs:
     ci:
         uses: "./.github/workflows/ci.yml"
