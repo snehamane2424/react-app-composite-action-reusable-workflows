@@ -1,0 +1,22 @@
+name: React CI
+on:
+    workflow_call:
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - name: "Checkout code"
+              uses: "actions/checkout@v4"
+
+            - name: "Set up Node and Install Dependencies"
+              uses: "./.github/actions/setup-node"
+
+            - name: "Build react app"
+              run: npm run build
+
+            - name: "Upload build artifacts"
+              uses: "actions/upload-artifact@v4"
+              with:
+                name: react-build
+                path: build/

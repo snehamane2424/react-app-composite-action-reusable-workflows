@@ -1,0 +1,20 @@
+name: "Setup Node and Install Dependencies"
+description: "A GitHub Action to set up Node.js and install dependencies using npm."
+runs:
+  using: "composite"
+  steps:
+    - name: "Set up Node.js"
+      uses: "actions/setup-node@v4"
+      with:
+        node-version: 18
+
+    - name: "Cache node modules"
+      uses: "actions/cache@v4"
+      with:
+        path: |
+          ~/.npm
+        key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+
+    - name: "Install dependencies"
+      run: npm install
+      shell: bash

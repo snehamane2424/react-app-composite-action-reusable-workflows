@@ -1,0 +1,22 @@
+name: Deploy React App
+on:
+    workflow_call:
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - name: "Download build artifacts"
+              uses: "actions/download-artifact@v4"
+              with:
+                name: react-build
+                path: build/
+
+            - name: "Deploy to EC2"
+              uses: appleboy/scp-action@v0.1.7
+              with:
+                    host: ${{ secrets.EC2_HOST }}
+                    username: ${{ secrets.EC2_USER }}
+                    key: ${{ secrets.EC2_SSH_KEY }}
+                    source: "build/*"
+                    target: "/home/ubuntu/react-app"
+
